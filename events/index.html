@@ -3,63 +3,141 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Events</title>
+    <meta name="description" content="Афиша культурных и развлекательных мероприятий Новосибирска">
+    <title>События — афиша Новосибирска</title>
+
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
 </head>
 <body>
+    <a class="skip-link" href="#main">Перейти к содержимому</a>
 
-    <!-- Шапка сайта -->
-    <header class="header">
-        <div class="header__container">
-            <div class="header__logo"></div>
-            <nav class="header__nav"></nav>
-            <div class="header__actions"></div>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="logo" href="#" aria-label="События — на главную">
+                <span class="logo-mark" aria-hidden="true">С</span>
+                <span class="logo-text">события<span class="logo-dot">.</span></span>
+            </a>
+
+            <nav class="main-nav" aria-label="Основная навигация">
+                <a href="#events">Афиша</a>
+                <a href="#about">О проекте</a>
+            </nav>
+
+            <a class="header-city" href="#events" aria-label="Мероприятия в Новосибирске">
+                <span class="location-icon" aria-hidden="true">⌖</span>
+                Новосибирск
+            </a>
         </div>
     </header>
 
-    <!-- Основной контент -->
-    <main class="main">
-        
-        <!-- Блок фильтрации -->
-        <section class="filters">
-            <div class="filters__container">
-                <form class="filters__form"></form>
+    <main id="main">
+        <section class="hero">
+            <div class="container hero-content">
+                <p class="eyebrow">Культурная жизнь города</p>
+                <h1>Город, который<br><span>вдохновляет.</span></h1>
+                <p class="hero-description">
+                    Концерты, выставки, спектакли и другие события —
+                    выбирай, куда отправиться сегодня.
+                </p>
+                <a class="button button-primary hero-button" href="#events">
+                    Смотреть афишу <span aria-hidden="true">↘</span>
+                </a>
+                <div class="hero-note" aria-hidden="true">
+                    <span class="hero-note-line"></span>
+                    <span>Твой следующий<br>интересный вечер</span>
+                </div>
+            </div>
+            <div class="hero-decoration" aria-hidden="true">
+                <span class="decoration-circle"></span>
+                <span class="decoration-star">✳</span>
             </div>
         </section>
 
-        <!-- Сетка с карточками афиш -->
-        <section class="events">
-            <div class="events__container">
-                <div class="events__grid">
-                    
-                    <article class="event-card">
-                        <div class="event-card__image"></div>
-                        <div class="event-card__content"></div>
-                    </article>
+        <section class="events-section section" id="events">
+            <div class="container">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">Выбирай впечатления</p>
+                        <h2>Ближайшие события<span class="heading-dot">.</span></h2>
+                    </div>
+                    <p class="section-caption">Найди то, что<br>будет по душе</p>
+                </div>
 
-                    <article class="event-card">
-                        <div class="event-card__image"></div>
-                        <div class="event-card__content"></div>
-                    </article>
+                <div class="events-toolbar">
+                    <div class="filters" id="filters" aria-label="Фильтр мероприятий">
+                        <!-- Фильтры категорий добавляются в filter.js -->
+                    </div>
+                    <label class="search-control">
+                        <span class="visually-hidden">Поиск мероприятий</span>
+                        <span class="search-icon" aria-hidden="true">⌕</span>
+                        <input id="event-search" type="search" placeholder="Найти событие..." autocomplete="off">
+                    </label>
+                </div>
 
-                    <article class="event-card">
-                        <div class="event-card__image"></div>
-                        <div class="event-card__content"></div>
-                    </article>
+                <div class="events-meta">
+                    <p id="events-count" aria-live="polite">Все события</p>
+                    <button class="text-button" id="reset-filters" type="button">Сбросить фильтры</button>
+                </div>
 
+                <div class="events-grid" id="events-container">
+                    <!-- Карточки мероприятий добавляются в render.js -->
+                </div>
+
+                <div class="empty-state" id="empty-state" hidden>
+                    <span class="empty-state-icon" aria-hidden="true">✳</span>
+                    <h3>Ничего не найдено</h3>
+                    <p>Попробуй изменить категорию или поисковый запрос.</p>
+                    <button class="button button-secondary" id="empty-reset" type="button">
+                        Сбросить фильтры
+                    </button>
                 </div>
             </div>
         </section>
 
+        <section class="about-section section" id="about">
+            <div class="container about-inner">
+                <div class="about-label">
+                    <span class="about-number">01</span>
+                    <span class="eyebrow">О проекте</span>
+                </div>
+                <div class="about-content">
+                    <h2>Не пропускай<br>жизнь <span>вокруг.</span></h2>
+                    <p>
+                        «События» — локальная афиша Новосибирска, которая помогает
+                        находить интересные места, культурные события и новые
+                        впечатления в своём городе.
+                    </p>
+                </div>
+                <div class="about-symbol" aria-hidden="true">✳</div>
+            </div>
+        </section>
     </main>
 
-    <!-- Подвал сайта -->
-    <footer class="footer">
-        <div class="footer__container">
-            <div class="footer__info"></div>
-            <nav class="footer__nav"></nav>
-            <div class="footer__socials"></div>
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <a class="logo footer-logo" href="#" aria-label="События — на главную">
+                <span class="logo-mark" aria-hidden="true">С</span>
+                <span class="logo-text">события<span class="logo-dot">.</span></span>
+            </a>
+            <p class="footer-copy">Афиша Новосибирска · Учебный проект</p>
+            <a class="back-to-top" href="#main">Наверх ↑</a>
         </div>
     </footer>
 
+    <!-- Модальное окно с подробностями мероприятия -->
+    <div class="modal" id="event-modal" aria-hidden="true">
+        <div class="modal-backdrop" data-modal-close></div>
+        <section class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <button class="modal-close" id="modal-close" type="button" aria-label="Закрыть окно">×</button>
+            <div class="modal-body" id="modal-body">
+                <!-- Подробная информация добавляется в render.js -->
+            </div>
+        </section>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/render.js"></script>
+    <script src="js/filter.js"></script>
 </body>
 </html>
